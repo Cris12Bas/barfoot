@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+
+<html lang="es"
+xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>
+
+Detalle Pedido
+
+</title>
+
+</head>
+
+<body>
+
+<h1>
+
+Detalle del Pedido
+
+</h1>
+
+<table border="1">
+
+<tr>
+
+<th>Producto</th>
+
+<th>Cantidad</th>
+
+<th>Subtotal</th>
+
+</tr>
+
+<tr th:each="detalle : ${detalles}">
+
+    <td th:text=
+    "${detalle.producto.nombre}">
+    </td>
+
+    <td
+    th:text=
+    "${detalle.cantidad}">
+    </td>
+
+    <td
+    th:text=
+    "${detalle.subtotal}">
+    </td>
+
+</tr>
+
+</table>
+
+<br>
+
+<a href="/pedidos">
+
+Volver
+
+</a>
+
+</body>
+
+</html>

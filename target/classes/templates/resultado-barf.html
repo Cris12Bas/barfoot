@@ -1,0 +1,76 @@
+<!--VISTA RESULTADOS-CALCULADOR BARF-->
+<!DOCTYPE html>
+
+<html lang="es"
+xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>
+        Resultado BARF
+    </title>
+
+</head>
+
+<body>
+
+    <h1>
+        Resultado BARF
+    </h1>
+
+    <hr>
+
+    <p>
+        <strong>Raza:</strong>
+        <span th:text="${raza}"></span>
+    </p>
+
+    <p>
+        <strong>Peso:</strong>
+        <span th:text="${peso}"></span>
+        kg
+    </p>
+
+    <p>
+        <strong>Edad:</strong>
+        <span th:text="${edad}"></span>
+        años
+    </p>
+
+    <hr>
+
+    <h2>
+        Porción diaria recomendada:
+    </h2>
+
+    <h3>
+        <span th:text="${gramos}"></span>
+        gramos
+    </h3>
+
+    <hr>
+
+    <h2>
+        Producto recomendado:
+    </h2>
+
+    <h3 th:text="${recomendacion}">
+    </h3>
+
+    <hr>
+
+    <a href="/barf">
+        ← Realizar otro cálculo
+    </a>
+
+    <br><br>
+
+    <a href="/productos">
+        Ver catálogo BARFOOT
+    </a>
+
+</body>
+
+</html>

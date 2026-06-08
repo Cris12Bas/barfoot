@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+
+<html lang="es"
+xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>
+Dashboard BARFOOT
+</title>
+
+</head>
+
+<body>
+
+<h1>
+Dashboard Administrativo
+</h1>
+
+<hr>
+
+<h2>
+Productos:
+<span th:text="${totalProductos}">
+</span>
+</h2>
+
+<h2>
+Usuarios:
+<span th:text="${totalUsuarios}">
+</span>
+</h2>
+
+<h2>
+Pedidos:
+<span th:text="${totalPedidos}">
+</span>
+</h2>
+
+<h2>
+Ventas Totales:
+$
+<span th:text="${ventasTotales}">
+</span>
+</h2>
+
+<hr>
+
+<a href="/productos">
+Volver al catálogo
+</a>
+
+</body>
+
+</html>

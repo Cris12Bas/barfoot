@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+
+<html lang="es"
+xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Login BARFOOT</title>
+
+<link rel="stylesheet"
+      th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<h1 class="titulo">
+
+Iniciar Sesión
+
+</h1>
+
+<form
+action="/login"
+method="post"
+
+style="
+width:500px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:15px;
+">
+
+<label>Correo</label>
+
+<input
+type="email"
+name="correo"
+
+style="
+width:100%;
+padding:10px;">
+
+<br><br>
+
+<label>Contraseña</label>
+
+<input
+type="password"
+name="password"
+
+style="
+width:100%;
+padding:10px;">
+
+<br><br>
+
+<button
+type="submit"
+class="btn">
+
+Ingresar
+
+</button>
+
+</form>
+
+</body>
+
+</html>

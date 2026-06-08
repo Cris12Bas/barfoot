@@ -1,0 +1,92 @@
+<!--Vista DE ADM DE PRODUCTOS-->
+
+<!DOCTYPE html>
+<html lang="es"
+xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Administrar Productos</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        BARFOOT ADMIN
+    </div>
+</nav>
+
+<h1 class="titulo">
+    Gestión de Productos
+</h1>
+
+<div style="width:90%;margin:auto;">
+
+    <a href="/admin/productos/nuevo"
+       class="btn"
+       style="margin-bottom:20px;">
+       Nuevo Producto
+    </a>
+
+    <table
+    style="width:100%;
+    background:white;
+    border-collapse:collapse;">
+
+        <tr>
+
+            <th>ID</th>
+
+            <th>Nombre</th>
+
+            <th>Precio</th>
+
+            <th>Stock</th>
+
+            <th>Acciones</th>
+
+        </tr>
+
+        <tr
+        th:each="p : ${productos}">
+
+            <td
+            th:text="${p.idProducto}">
+            </td>
+
+            <td
+            th:text="${p.nombre}">
+            </td>
+
+            <td
+            th:text="${p.precio}">
+            </td>
+
+            <td
+            th:text="${p.stock}">
+            </td>
+
+            <td>
+
+                <a th:href="@{/admin/productos/editar/{id}(id=${p.idProducto})}">
+                Editar
+                </a>
+
+                <a th:href="@{/admin/productos/eliminar/{id}(id=${p.idProducto})}">
+                Eliminar
+                </a>
+
+            </td>
+        </tr>
+
+    </table>
+
+</div>
+
+</body>
+
+</html>

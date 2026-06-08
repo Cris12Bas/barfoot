@@ -1,0 +1,112 @@
+<!--Crear vista PRODUCTOS-->
+
+<!DOCTYPE html>
+
+<html lang="es"
+xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>
+        BARFOOT
+    </title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        BARFOOT
+    </div>
+
+    <div class="menu">
+
+        <a href="#">
+            Inicio
+        </a>
+
+        <a href="#">
+            Productos
+        </a>
+
+        <a href="#">
+            Carrito
+        </a>
+
+        <a href="#">
+            Login
+        </a>
+
+    </div>
+
+</nav>
+
+<!-- TITULO -->
+
+<h1 class="titulo">
+
+    Catálogo BARFOOT
+
+</h1>
+
+<!-- PRODUCTOS -->
+
+<div class="contenedor">
+
+    <div class="card"
+
+         th:each="p : ${productos}">
+
+        <img th:src="@{/images/{img}(img=${p.imagen})}" alt="Producto">
+
+        <div class="info">
+
+            <h2 class="nombre"
+
+                th:text="${p.nombre}">
+            </h2>
+
+            <p class="descripcion"
+
+               th:text="${p.descripcion}">
+            </p>
+
+            <h3 class="precio"
+
+                th:text="'$ ' + ${p.precio}">
+            </h3>
+
+            <p class="stock">
+
+                Stock:
+
+                <span th:text="${p.stock}">
+                </span>
+
+            </p>
+
+            <a th:href= "@{/carrito/agregar/{id}
+                (id=${p.idProducto})}" class="btn">
+
+                Agregar al carrito
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

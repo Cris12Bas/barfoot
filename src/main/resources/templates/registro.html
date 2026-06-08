@@ -1,0 +1,97 @@
+<!--Crear vista registro-->
+
+<!DOCTYPE html>
+
+<html lang="es"
+xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Registro Usuario</title>
+
+<link rel="stylesheet"
+      th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<h1 class="titulo">
+
+Registro de Usuarios
+
+</h1>
+
+<form
+th:action="@{/registro}"
+th:object="${usuario}"
+method="post"
+
+style="
+width:500px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:15px;
+">
+
+<label>Nombre</label>
+
+<input
+type="text"
+th:field="*{nombre}"
+style="width:100%;padding:10px;">
+
+<br><br>
+
+<label>Correo</label>
+
+<input
+type="email"
+th:field="*{correo}"
+style="width:100%;padding:10px;">
+
+<br><br>
+
+<label>Contraseña</label>
+
+<input
+type="password"
+th:field="*{password}"
+style="width:100%;padding:10px;">
+
+<br><br>
+
+<label>Rol</label>
+
+<select
+th:field="*{rol}"
+style="width:100%;padding:10px;">
+
+<option
+th:each="r : ${roles}"
+
+th:value="${r.idRol}"
+
+th:text="${r.nombre}">
+</option>
+
+</select>
+
+<br><br>
+
+<button
+type="submit"
+class="btn">
+
+Registrar
+
+</button>
+
+</form>
+
+</body>
+
+</html>

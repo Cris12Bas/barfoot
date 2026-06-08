@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+
+<html lang="es"
+xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>
+Historial de Pedidos
+</title>
+
+</head>
+
+<body>
+
+<h1>
+Historial de Pedidos
+</h1>
+
+<table border="1">
+
+<tr>
+
+<th>Acciones</th>    
+
+<th>ID Pedido</th>
+
+<th>Fecha</th>
+
+<th>Total</th>
+
+<th>Estado</th>
+
+<th>Cambiar Estado</th>
+
+
+</td>
+
+</tr>
+
+<tr th:each="pedido : ${pedidos}">
+    <td><a th:href="@{/pedido/{id}(id=${pedido.idPedido})}">
+
+            Ver Detalle
+        </a>
+    </td>
+        
+    <td th:text="${pedido.idPedido}"></td>
+
+    <td th:text="${pedido.fecha}"></td>
+    
+    <td th:text="${pedido.total}"></td>
+
+    <td th:text="${pedido.estado}"></td>
+
+    <td><a th:href= "@{/pedido/siguiente/{id}(id=${pedido.idPedido})}">
+
+            Siguiente Estado
+
+        </a>
+
+        </a>
+
+</td>
+
+</tr>
+
+</table>
+
+</body>
+
+</html>
